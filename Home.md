@@ -13,7 +13,7 @@
 > 地址：http://idcenter.antframework.org:6210 <br/>
 > 账号：admin 密码：123
 
-# 1. 文档
+# 文档
 * 设计<br/>
 &ensp;&ensp;[整体设计](https://github.com/zhongxunking/idcenter/wiki/%E6%95%B4%E4%BD%93%E8%AE%BE%E8%AE%A1)
 * 部署<br/>
@@ -24,9 +24,9 @@
 &ensp;&ensp;[集成Java客户端](https://github.com/zhongxunking/idcenter/wiki/%E9%9B%86%E6%88%90Java%E5%AE%A2%E6%88%B7%E7%AB%AF)<br/>
 &ensp;&ensp;[服务端OpenAPI](https://github.com/zhongxunking/idcenter/wiki/%E6%9C%8D%E5%8A%A1%E7%AB%AFOpenAPI)
 
-# 2. 技术支持
+# 技术支持
 欢迎加我微信入群进行交流。<br/>
 <img src="https://note.youdao.com/yws/api/personal/file/WEBbca9e0a9a6e1ea2d9ab9def1cc90f839?method=download&shareKey=00e90849ae0d3b5cb8ed7dd12bc6842e" width=200 />
 
-# 4. Who is using
+# Who is using
 欢迎使用idcenter的组织在[这里](https://github.com/zhongxunking/idcenter/issues/1)进行登记（仅供其他用户参考）。

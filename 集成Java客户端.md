@@ -8,7 +8,7 @@
 # 1 直接集成客户端
 客户端提供最核心也是最原子的能力。
 
-## 1.1 引入客户端依赖
+### 1.1 引入客户端依赖
 ```xml
 <dependency>
     <groupId>org.antframework.idcenter</groupId>
@@ -17,7 +17,7 @@
 </dependency>
 ```
 
-## 1.2 使用客户端
+### 1.2 使用客户端
 客户端就是Java类，直接new就可以，只是需要传给它相应参数。一个应用可以创建多个客户端，每个客户端之间互不影响。
 ```java
 // 创建客户端
@@ -42,7 +42,7 @@ String formattedId1 = id1.getPeriod().toString() + String.format("%05d", id1.get
 Starter本质上还是依赖于上面介绍的客户端的能力，只不过根据spring-boot场景提供了更优雅的集成方式。
 > 注意：本Starter既支持SpringBoot2.x，也支持SpringBoot1.x
 
-## 2.1 引入starter依赖
+### 2.1 引入starter依赖
 - SpringBoot2.x应用引入：
 ```xml
 <dependency>
@@ -71,7 +71,7 @@ Starter本质上还是依赖于上面介绍的客户端的能力，只不过根�
 </dependency>
 ```
 
-## 2.2 配置客户端
+### 2.2 配置客户端
 在应用的配置文件application.properties或application-xxx.properties中配置：
 ```properties
 # 必填：idcenter服务端地址
@@ -88,7 +88,7 @@ idcenter.max-duration=900000
 # 这个差值也是从客户端获取的id的周期误差时间，建议合理设置。比如以上默认配置应该是适合绝大多数公司的。
 ```
 
-## 2.3 获取id
+### 2.3 获取id
 ```java
 // 获取用户id的提供者
 Ider ider = IdersContexts.getIder("userId");

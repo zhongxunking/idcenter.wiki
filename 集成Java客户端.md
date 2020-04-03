@@ -34,7 +34,9 @@ Ider ider = idersContext.getIder("userId");
 Id id1 = ider.acquire();
 Id id2 = ider.acquire();
 // 以上获取到的是最原始的id形式，使用方可以根据需要将id格式化为自己需要的格式
-// 下面对id进行格式化，比如得到：2020040300001
+// 1、如果你创建的id的周期类型是“无周期”，则直接获取id即可，比如得到：1
+long formattedId1=id1.getId();
+// 2、如果你创建的id的周期类型是“每天”，则对id进行格式化，比如得到：2020040300001
 String formattedId1 = id1.getPeriod().toString() + String.format("%05d", id1.getId());
 ```
 
@@ -97,6 +99,8 @@ Ider ider = IderContexts.getIder("userId");
 Id id1 = ider.acquire();
 Id id2 = ider.acquire();
 // 以上获取到的是最原始的id形式，使用方可以根据需要将id格式化为自己需要的格式
-// 下面对id进行格式化，比如：2020040300001
+// 1、如果你创建的id的周期类型是“无周期”，则直接获取id即可，比如得到：1
+long formattedId1=id1.getId();
+// 2、如果你创建的id的周期类型是“每天”，则对id进行格式化，比如得到：2020040300001
 String formattedId1 = id1.getPeriod().toString() + String.format("%05d", id1.getId());
 ```

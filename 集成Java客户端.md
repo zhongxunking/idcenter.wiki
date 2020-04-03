@@ -21,12 +21,12 @@
 客户端就是Java类，直接new就可以，只是需要传给它相应参数。一个应用可以创建多个客户端，每个客户端之间互不影响。
 ```java
 // 创建客户端
-IdersContext idersContext = new IdersContext(
+IderContext idersContext = new IderContext(
         "http://localhost:6210",    // id编码
         10 * 60 * 1000,             // 最小预留时间（毫秒，服务端不可用时客户端能够维持的最小时间）
-        15 * 60 * 1000);            // 最大预留时间（毫秒，服务端不可用时客户端能够维持的最大时间）
+        15 * 60 * 1000,             // 最大预留时间（毫秒，服务端不可用时客户端能够维持的最大时间）
+        null);            // 获取id时最多被阻塞的线程数量（null表示不限制）
 // 最大预留时间减去最小预留时间的差值就是客户端请求服务端的平均间隔时间，
-// 这个差值也是从客户端获取的id的周期误差时间，建议合理设置。比如以上默认配置应该是适合绝大多数公司的。
 
 // 获取用户id的提供者
 Ider ider = idersContext.getIder("userId");
@@ -34,7 +34,7 @@ Ider ider = idersContext.getIder("userId");
 Id id1 = ider.acquire();
 Id id2 = ider.acquire();
 // 以上获取到的是最原始的id形式，使用方可以根据需要将id格式化为自己需要的格式
-// 下面对id进行格式化，比如：2019022400001
+// 下面对id进行格式化，比如得到：2020040300001
 String formattedId1 = id1.getPeriod().toString() + String.format("%05d", id1.getId());
 ```
 

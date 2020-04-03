@@ -37,7 +37,7 @@ Id id2 = ider.acquire();
 // 1、如果你创建的id的周期类型是“无周期”，则直接获取id即可，比如得到：1
 long formattedId1=id1.getId();
 // 2、如果你创建的id的周期类型是“每天”，则对id进行格式化，比如得到：2020040300001
-String formattedId1 = id1.getPeriod().toString() + String.format("%05d", id1.getId());
+String formattedIdStr1 = id1.getPeriod().toString() + String.format("%05d", id1.getId());
 ```
 
 # 2 通过Starter集成客户端
@@ -102,5 +102,5 @@ Id id2 = ider.acquire();
 // 1、如果你创建的id的周期类型是“无周期”，则直接获取id即可，比如得到：1
 long formattedId1=id1.getId();
 // 2、如果你创建的id的周期类型是“每天”，则对id进行格式化，比如得到：2020040300001
-String formattedId1 = id1.getPeriod().toString() + String.format("%05d", id1.getId());
+String formattedIdStr1 = id1.getPeriod().toString() + String.format("%05d", id1.getId());
 ```

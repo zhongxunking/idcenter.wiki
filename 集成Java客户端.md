@@ -13,7 +13,7 @@
 <dependency>
     <groupId>org.antframework.idcenter</groupId>
     <artifactId>idcenter-client</artifactId>
-    <version>1.4.2.RELEASE</version>
+    <version>1.5.0.RELEASE</version>
 </dependency>
 ```
 
@@ -48,7 +48,7 @@ Starter本质上还是依赖于上面介绍的客户端的能力，只不过根�
 <dependency>
     <groupId>org.antframework.idcenter</groupId>
     <artifactId>idcenter-spring-boot-starter</artifactId>
-    <version>1.4.2.RELEASE</version>
+    <version>1.5.0.RELEASE</version>
 </dependency>
 ```
 - SpringBoot1.x应用引入：
@@ -56,7 +56,7 @@ Starter本质上还是依赖于上面介绍的客户端的能力，只不过根�
 <dependency>
     <groupId>org.antframework.idcenter</groupId>
     <artifactId>idcenter-spring-boot-starter</artifactId>
-    <version>1.4.2.RELEASE</version>
+    <version>1.5.0.RELEASE</version>
     <exclusions>
         <exclusion>
             <groupId>org.hibernate.validator</groupId>
@@ -81,21 +81,22 @@ idcenter.server-url=http://localhost:6210
 idcenter.min-duration=600000
 # 选填：最大预留时间（单位：毫秒。默认为15分钟）
 idcenter.max-duration=900000
+# 选填：最多被阻塞的线程数量（null表示不限制数量。默认为不限制数量）
+idcenter.max-blocked-threads=10
 
 # 最小预留时间含义：服务端不可用时客户端能够维持的最小时间
 # 最大预留时间含义：服务端不可用时客户端能够维持的最大时间
 # 最大预留时间减去最小预留时间的差值就是客户端请求服务端的平均间隔时间，
-# 这个差值也是从客户端获取的id的周期误差时间，建议合理设置。比如以上默认配置应该是适合绝大多数公司的。
 ```
 
 ### 2.3 获取id
 ```java
 // 获取用户id的提供者
-Ider ider = IdersContexts.getIder("userId");
+Ider ider = IderContexts.getIder("userId");
 // 获取id
 Id id1 = ider.acquire();
 Id id2 = ider.acquire();
 // 以上获取到的是最原始的id形式，使用方可以根据需要将id格式化为自己需要的格式
-// 下面对id进行格式化，比如：2019022400001
+// 下面对id进行格式化，比如：2020040300001
 String formattedId1 = id1.getPeriod().toString() + String.format("%05d", id1.getId());
 ```

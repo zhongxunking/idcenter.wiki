@@ -13,7 +13,7 @@
 <dependency>
     <groupId>org.antframework.idcenter</groupId>
     <artifactId>idcenter-client</artifactId>
-    <version>1.5.0.RELEASE</version>
+    <version>1.5.1.RELEASE</version>
 </dependency>
 ```
 
@@ -31,8 +31,8 @@ IderContext idersContext = new IderContext(
 // 获取用户id的提供者
 Ider ider = idersContext.getIder("userId");
 // 获取id
-Id id1 = ider.acquire();
-Id id2 = ider.acquire();
+Id id1 = ider.acquireId();
+Id id2 = ider.acquireId();
 // 以上获取到的是最原始的id形式，使用方可以根据需要将id格式化为自己需要的格式
 // 1、如果你创建的id的周期类型是“无周期”，则直接获取id即可，比如得到：1
 long formattedId1=id1.getId();
@@ -50,7 +50,7 @@ Starter本质上还是依赖于上面介绍的客户端的能力，只不过根�
 <dependency>
     <groupId>org.antframework.idcenter</groupId>
     <artifactId>idcenter-spring-boot-starter</artifactId>
-    <version>1.5.0.RELEASE</version>
+    <version>1.5.1.RELEASE</version>
 </dependency>
 ```
 - SpringBoot1.x应用引入：
@@ -96,8 +96,8 @@ idcenter.max-blocked-threads=10
 // 获取用户id的提供者
 Ider ider = IderContexts.getIder("userId");
 // 获取id
-Id id1 = ider.acquire();
-Id id2 = ider.acquire();
+Id id1 = ider.acquireId();
+Id id2 = ider.acquireId();
 // 以上获取到的是最原始的id形式，使用方可以根据需要将id格式化为自己需要的格式
 // 1、如果你创建的id的周期类型是“无周期”，则直接获取id即可，比如得到：1
 long formattedId1=id1.getId();

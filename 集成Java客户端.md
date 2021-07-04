@@ -84,7 +84,7 @@ idcenter.server-url=http://localhost:6210
 idcenter.min-reserve=600000
 # 选填：最长时长储备量（单位：毫秒。默认为15分钟）
 idcenter.max-reserve=900000
-# 选填：最多被阻塞的线程数量（null表示不限制数量。默认为不限制数量）
+# 选填：最多被阻塞的线程数量（默认为不限制数量）
 idcenter.max-blocked-threads=10
 # 选填：请求服务端的线程数量（默认为5）
 idcenter.request-server-threads=5

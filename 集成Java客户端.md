@@ -22,11 +22,12 @@
 ```java
 // 创建客户端
 IderContext idersContext = new IderContext(
-        "http://localhost:6210",    // id编码
-        10 * 60 * 1000,             // 最小预留时间（毫秒，服务端不可用时客户端能够维持的最小时间）
-        15 * 60 * 1000,             // 最大预留时间（毫秒，服务端不可用时客户端能够维持的最大时间）
-        null);                      // 获取id时最多被阻塞的线程数量（null表示不限制）
-// 最大预留时间减去最小预留时间的差值就是客户端请求服务端的平均间隔时间，
+        "http://localhost:6210",    // 服务端地址
+        10 * 60 * 1000,             // 最短时长储备量（毫秒，服务端不可用时客户端能够维持的最短时间）
+        15 * 60 * 1000,             // 最长时长储备量（毫秒，服务端不可用时客户端能够维持的最长时间）
+        null,                       // 获取id时最多被阻塞的线程数量（null表示不限制数量）
+        5);                         // 客户端请求服务端的线程数量（一般5个线程足已）
+// “最长时长储备量”减去“最短时长储备量”的差值就是客户端请求服务端的平均间隔时间，
 
 // 获取用户id的提供者
 Ider ider = idersContext.getIder("userId");
@@ -36,16 +37,16 @@ Id id2 = ider.acquireId();
 // 以上获取到的是最原始的id形式，使用方可以根据需要将id格式化为自己需要的格式
 // 1、如果你创建的id的周期类型是“无周期”，则直接获取id即可，比如得到：1
 long formattedId1=id1.getId();
-// 2、如果你创建的id的周期类型是“每天”，则对id进行格式化，比如得到：2020040300001
+// 2、如果你创建的id的周期类型是“每天”，则对id进行格式化，比如得到：2021070300001
 String formattedIdStr1 = id1.getPeriod().toString() + String.format("%05d", id1.getId());
 ```
 
 # 2 通过Starter集成客户端
 Starter本质上还是依赖于上面介绍的客户端的能力，只不过根据spring-boot场景提供了更优雅的集成方式。
-> 注意：本Starter既支持SpringBoot2.x，也支持SpringBoot1.x
+> 注意：本Starter既支持SpringBoot v2.x，也支持SpringBoot v1.x
 
 ### 2.1 引入starter依赖
-- SpringBoot2.x应用引入：
+- SpringBoot v2.x应用引入：
 ```xml
 <dependency>
     <groupId>org.antframework.idcenter</groupId>
@@ -53,7 +54,7 @@ Starter本质上还是依赖于上面介绍的客户端的能力，只不过根�
     <version>1.6.0</version>
 </dependency>
 ```
-- SpringBoot1.x应用引入：
+- SpringBoot v1.x应用引入：
 ```xml
 <dependency>
     <groupId>org.antframework.idcenter</groupId>
@@ -79,16 +80,18 @@ Starter本质上还是依赖于上面介绍的客户端的能力，只不过根�
 # 必填：idcenter服务端地址
 idcenter.server-url=http://localhost:6210
 
-# 选填：最小预留时间（单位：毫秒。默认为10分钟）
-idcenter.min-duration=600000
-# 选填：最大预留时间（单位：毫秒。默认为15分钟）
-idcenter.max-duration=900000
+# 选填：最短时长储备量（单位：毫秒。默认为10分钟）
+idcenter.min-reserve=600000
+# 选填：最长时长储备量（单位：毫秒。默认为15分钟）
+idcenter.max-reserve=900000
 # 选填：最多被阻塞的线程数量（null表示不限制数量。默认为不限制数量）
 idcenter.max-blocked-threads=10
+# 选填：请求服务端的线程数量（默认为5）
+idcenter.request-server-threads=5
 
-# 最小预留时间含义：服务端不可用时客户端能够维持的最小时间
-# 最大预留时间含义：服务端不可用时客户端能够维持的最大时间
-# 最大预留时间减去最小预留时间的差值就是客户端请求服务端的平均间隔时间，
+# “最短时长储备量”含义：服务端不可用时客户端能够维持的最短时间
+# “最长时长储备量”含义：服务端不可用时客户端能够维持的最长时间
+# “最长时长储备量”减去“最短时长储备量”的差值就是客户端请求服务端的平均间隔时间，
 ```
 
 ### 2.3 获取id
@@ -101,6 +104,6 @@ Id id2 = ider.acquireId();
 // 以上获取到的是最原始的id形式，使用方可以根据需要将id格式化为自己需要的格式
 // 1、如果你创建的id的周期类型是“无周期”，则直接获取id即可，比如得到：1
 long formattedId1=id1.getId();
-// 2、如果你创建的id的周期类型是“每天”，则对id进行格式化，比如得到：2020040300001
+// 2、如果你创建的id的周期类型是“每天”，则对id进行格式化，比如得到：2021070300001
 String formattedIdStr1 = id1.getPeriod().toString() + String.format("%05d", id1.getId());
 ```

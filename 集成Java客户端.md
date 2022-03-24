@@ -22,7 +22,7 @@
 ```java
 // 创建客户端
 IderContext idersContext = new IderContext(
-        "http://localhost:6210",    // 服务端地址
+        "http://47.108.55.170:6210",    // 服务端地址(地址格式为http://{IP}:6210，这里使用演示环境的服务端地址，可以直接运行)
         10 * 60 * 1000,             // 最短时长储备量（毫秒，服务端不可用时客户端能够维持的最短时间）
         15 * 60 * 1000,             // 最长时长储备量（毫秒，服务端不可用时客户端能够维持的最长时间）
         null,                       // 获取id时最多被阻塞的线程数量（null表示不限制数量）
@@ -77,8 +77,8 @@ Starter本质上还是依赖于上面介绍的客户端的能力，只不过根�
 ### 2.2 配置客户端
 在应用的配置文件application.properties或application-xxx.properties中配置：
 ```properties
-# 必填：idcenter服务端地址
-idcenter.server-url=http://localhost:6210
+# 必填：idcenter服务端地址(地址格式为http://{IP}:6210，这里使用演示环境的服务端地址，可以直接运行)
+idcenter.server-url=http://47.108.55.170:6210
 
 # 选填：最短时长储备量（单位：毫秒。默认为10分钟）
 idcenter.min-reserve=600000
